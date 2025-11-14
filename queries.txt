@@ -1,0 +1,88 @@
+-- A
+SELECT staff_num, CONCAT(s_fname, ' ', s_lname) AS full_name, position
+FROM accommodation_staff;
+
+-- B
+SELECT s.matric_num,
+       CONCAT(s.s_fname, ' ', s.s_lname) AS student_name,
+       CONCAT(a.adv_fname, ' ', a.adv_lname) AS advisor_name
+FROM student s
+LEFT JOIN advisor a ON s.adv_staff_num = a.adv_staff_num;
+
+-- C
+SELECT s.matric_num, s.s_fname, s.s_lname,
+       l.place_num, hr.hall_name
+FROM student s
+JOIN lease l ON s.matric_num = l.matric_num
+JOIN hall_room hr ON l.place_num = hr.place_num;
+
+-- D
+SELECT fi.flat_num, fi.date_of_inspection,
+       CONCAT(st.s_fname, ' ', st.s_lname) AS inspector,
+       fi.satisfactory_condition, fi.comments
+FROM flat_inspection fi
+JOIN accommodation_staff st ON fi.staff_num = st.staff_num;
+
+-- E
+SELECT invoice_num, lease_num, semester, payment_due
+FROM invoice
+WHERE date_paid IS NULL;
+
+-- F
+SELECT hall_name, COUNT(*) AS room_count
+FROM hall_room
+GROUP BY hall_name;
+
+-- G
+SELECT matric_num, s_fname, s_lname
+FROM student
+WHERE smoker = 'Yes';
+
+-- H
+SELECT s.matric_num,
+       CONCAT(s.s_fname, ' ', s.s_lname) AS student_name,
+       k.kin_name, k.relationship, k.tel_num
+FROM student s
+LEFT JOIN next_of_kin k ON s.matric_num = k.matric_num
+ORDER BY s.matric_num;
+
+-- I
+SELECT s.matric_num,
+       CONCAT(s.s_fname, ' ', s.s_lname) AS student_name,
+       SUM(i.payment_due) AS total_rent
+FROM student s
+JOIN lease l ON s.matric_num = l.matric_num
+JOIN invoice i ON l.lease_num = i.lease_num
+GROUP BY s.matric_num;
+
+-- J
+SELECT h.hall_name,
+       CONCAT(st.s_fname, ' ', st.s_lname) AS hall_manager
+FROM hall_of_residence h
+JOIN accommodation_staff st ON h.manager_staff_num = st.staff_num;
+
+-- K
+SELECT place_num, hall_name AS building, room_num, monthly_rent
+FROM hall_room
+WHERE monthly_rent > 450
+UNION
+SELECT place_num, CONCAT('Flat ', flat_num), room_num, monthly_rent
+FROM flat_room
+WHERE monthly_rent > 450;
+
+-- L
+SELECT matric_num, s_fname, s_lname, current_status
+FROM student
+WHERE current_status = 'Waiting';
+
+-- M
+SELECT c.course_title,
+       CONCAT(a.adv_fname, ' ', a.adv_lname) AS course_leader,
+       c.dept_name
+FROM course c
+JOIN advisor a ON c.course_leader = CONCAT(a.adv_fname, ' ', a.adv_lname);
+
+-- N
+SELECT flat_num, COUNT(*) AS inspection_count
+FROM flat_inspection
+GROUP BY flat_num;
